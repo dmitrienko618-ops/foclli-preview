@@ -3535,7 +3535,7 @@ const esc = (value                    ) => (value ?? '').replace(/[&<>"']/g, cha
 const lines = (text        ) => text.split('<br>').map(esc).join('<br>');
 
 function url(value                    ) {
-  if (!value || !/^(https?:\/\/|mailto:|(?:\.\/)?(?:media|assets)\/)/i.test(value)) return '';
+  if (!value || !/^(https?:\/\/|mailto:|(?:\.\/)?(?:media|assets)\/|(?:\.\/)?media-[a-z0-9._-]+$)/i.test(value)) return '';
   return esc(value);
 }
 
